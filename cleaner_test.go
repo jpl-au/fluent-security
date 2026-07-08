@@ -13,7 +13,7 @@ func TestNewAllowlistIsEmpty(t *testing.T) {
 	// until Allow is called.
 	c := security.New()
 	in := `<p>hello <strong>world</strong></p>`
-	got := string(c.Clean(in).Render())
+	got := string(c.Clean(in).RenderBytes())
 	for _, tag := range []string{"<p>", "<strong>"} {
 		if strings.Contains(got, tag) {
 			t.Errorf("New() allowed %q without Allow() being called: %q", tag, got)
@@ -37,8 +37,8 @@ func TestRichTextMatchesHTMLOneOff(t *testing.T) {
 	}
 	c := security.RichText()
 	for _, in := range inputs {
-		viaOneOff := string(security.HTML(in).Render())
-		viaCleaner := string(c.Clean(in).Render())
+		viaOneOff := string(security.HTML(in).RenderBytes())
+		viaCleaner := string(c.Clean(in).RenderBytes())
 		if viaOneOff != viaCleaner {
 			t.Errorf("divergence for input %q:\n  HTML():    %q\n  RichText(): %q", in, viaOneOff, viaCleaner)
 		}
@@ -50,7 +50,7 @@ func TestAllowAddsElements(t *testing.T) {
 	// else added here. Other formatting should still be stripped.
 	c := security.New().Allow("b")
 	in := `<b>bold</b> <i>italic</i> <script>x()</script>`
-	got := string(c.Clean(in).Render())
+	got := string(c.Clean(in).RenderBytes())
 	if !strings.Contains(got, "<b>bold</b>") {
 		t.Errorf("Allow(\"b\") did not permit <b>: %q", got)
 	}
@@ -64,7 +64,7 @@ func TestAllowIsChainable(t *testing.T) {
 	// each call must be the same Cleaner so chaining reads naturally.
 	c := security.New().Allow("b").Allow("i").Allow("em")
 	in := `<b>B</b> <i>I</i> <em>E</em> <script>X</script>`
-	got := string(c.Clean(in).Render())
+	got := string(c.Clean(in).RenderBytes())
 	for _, want := range []string{"<b>B</b>", "<i>I</i>", "<em>E</em>"} {
 		if !strings.Contains(got, want) {
 			t.Errorf("chained Allow dropped %q: %q", want, got)
@@ -85,8 +85,8 @@ func TestAllowClassesOnCodeBlocks(t *testing.T) {
 
 	in := `<code class="language-go">fmt.Println</code>`
 
-	bareOut := string(bare.Clean(in).Render())
-	enrichedOut := string(enriched.Clean(in).Render())
+	bareOut := string(bare.Clean(in).RenderBytes())
+	enrichedOut := string(enriched.Clean(in).RenderBytes())
 
 	if strings.Contains(bareOut, "class=") {
 		t.Errorf("RichText without AllowClasses kept class attr: %q", bareOut)
@@ -107,7 +107,7 @@ func TestAllowAttrOnSpecificElements(t *testing.T) {
 		AllowAttr("id", "h1")
 
 	in := `<h1 id="foo">Title</h1><p id="bar">text</p>`
-	got := string(c.Clean(in).Render())
+	got := string(c.Clean(in).RenderBytes())
 	if !strings.Contains(got, `<h1 id="foo">`) {
 		t.Errorf("AllowAttr did not permit id on h1: %q", got)
 	}
@@ -125,7 +125,7 @@ func TestFromPolicyWrapsExistingPolicy(t *testing.T) {
 	c := security.FromPolicy(p)
 
 	in := `<b>keep</b> <i>drop</i>`
-	got := string(c.Clean(in).Render())
+	got := string(c.Clean(in).RenderBytes())
 	if !strings.Contains(got, "<b>keep</b>") {
 		t.Errorf("FromPolicy did not honour allowed <b>: %q", got)
 	}
@@ -149,7 +149,7 @@ func TestCleanerReusesPolicyAcrossCalls(t *testing.T) {
 		{`plain`, "plain"},
 	}
 	for _, tc := range cases {
-		got := string(c.Clean(tc.in).Render())
+		got := string(c.Clean(tc.in).RenderBytes())
 		if got != tc.want {
 			t.Errorf("Cleaner.Clean(%q) = %q, want %q", tc.in, got, tc.want)
 		}
