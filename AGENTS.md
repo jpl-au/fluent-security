@@ -140,7 +140,7 @@ security.HTML(userComment)
 
 ```go
 // WRONG - HTML() returns rendered HTML structure; attributes want plain text.
-img.New().Alt(string(security.HTML(userDescription).Render()))
+img.New().Alt(string(security.HTML(userDescription).RenderBytes()))
 
 // RIGHT - PlainText strips all tags, and for attributes you typically want
 // the HTML-escaped text content. Even simpler: if you know the field is
