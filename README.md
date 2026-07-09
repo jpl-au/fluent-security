@@ -150,6 +150,7 @@ The browser will execute only the inline blocks whose `nonce` attribute matches 
 
 - `Text()` and `Textf()` on Fluent elements already HTML-escape via `html.EscapeString`. For plain text content, you need nothing from this package.
 - `RawText()` and `RawTextf()` are unescaped by design. Anything you pass to them is rendered verbatim - sanitise first if the source is untrusted.
+- Attribute values set through Fluent's generated setters (`Class`, `Href`, `SetAttribute`, `SetData`, ...) are HTML-escaped automatically at set time (`node.EscapeAttribute`), and URL sinks (`href`, `src`, `action`, ...) are scheme-filtered (`node.FilterURL`). So untrusted attribute *values* are safe without this package; this package is for untrusted *HTML markup* that must render as HTML.
 - `HTML` / `PlainText` / `Cleaner.Clean` return `node.Node` values, so they plug into any position in a Fluent tree that accepts a node.
 
 ## Disclaimer
