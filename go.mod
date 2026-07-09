@@ -3,9 +3,9 @@ module github.com/jpl-au/fluent-security
 go 1.25.0
 
 require (
-	github.com/jpl-au/fluent v0.3.1
+	github.com/jpl-au/fluent v0.5.0
 	github.com/microcosm-cc/bluemonday v1.0.27
-	golang.org/x/net v0.56.0
+	golang.org/x/net v0.58.0
 )
 
 require (
