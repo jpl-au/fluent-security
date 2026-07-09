@@ -10,7 +10,7 @@ Pulling security out into its own package gets both right:
 
 - **Fluent core stays small and dependency-free.** Projects that want the same minimalism [gomponents](https://github.com/maragudk/gomponents) provides out of the box get exactly that.
 - **Security becomes first-class when opted in.** A real HTML sanitiser, a correct nonce generator, and a clear contract about what each does.
-- **Follows the ecosystem pattern.** Just like `fluent-jit`, `fluent-htmx`, `tether`, and friends - separate package, dropped in when wanted, absent when not.
+- **Follows the ecosystem pattern.** Just like `fluent-jit`, `fluent-htmx`, and friends - separate package, dropped in when wanted, absent when not.
 
 ## Install
 
